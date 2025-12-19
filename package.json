@@ -1,0 +1,98 @@
+{
+  "name": "quick-replies-chat-participant",
+  "displayName": "Quick Replies Chat Participant",
+  "description": "Adds a VS Code/Cursor chat participant @yourAgent that renders quick reply buttons and suggested follow-ups.",
+  "version": "0.1.0",
+  "publisher": "yourAgent",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:quickReplies.insertExampleBlock",
+    "onCommand:quickReplies.showHelp",
+    "onCommand:quickReplies.showExample"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "quickReplies.choose",
+        "title": "Quick Replies: Choose"
+      },
+      {
+        "command": "quickReplies.insertExampleBlock",
+        "title": "Quick Replies: Insert Example Block"
+      },
+      {
+        "command": "quickReplies.showExample",
+        "title": "Quick Replies: Show Example"
+      },
+      {
+        "command": "quickReplies.showHelp",
+        "title": "Quick Replies: Show Help"
+      }
+    ],
+    "configuration": {
+      "title": "Quick Replies",
+      "properties": {
+        "quickReplies.format": {
+          "type": "string",
+          "enum": ["yaml", "json", "auto"],
+          "default": "auto",
+          "description": "Input format for quickreply blocks."
+        },
+        "quickReplies.onSelect": {
+          "type": "string",
+          "enum": ["echoKey", "echoLabel", "customTemplate", "continue"],
+          "default": "echoLabel",
+          "description": "What to do after user selects a choice."
+        },
+        "quickReplies.customTemplate": {
+          "type": "string",
+          "default": "I choose {key}: {label}",
+          "description": "Template used when quickReplies.onSelect=customTemplate."
+        },
+        "quickReplies.maxChoices": {
+          "type": "number",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 20,
+          "description": "Maximum number of choices to render as buttons."
+        }
+      }
+    },
+    "chatParticipants": [
+      {
+        "id": "quickReplies.yourAgent",
+        "name": "yourAgent",
+        "fullName": "Quick Replies Agent",
+        "description": "Renders quick reply buttons (A/B/C) and suggested follow-ups."
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "test": "vitest run",
+    "package": "npm run compile && vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.4.2",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  },
+  "dependencies": {
+    "yaml": "^2.8.0"
+  }
+}
