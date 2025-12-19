@@ -6,10 +6,16 @@ This extension adds a chat participant `@yourAgent` (shown as **Quick Replies Ag
 
 - **Install deps**: `npm install`
 - **Build**: `npm run compile`
-- **Run (manual smoke test)**:
+- **Run in dev-mode (recommended)**:
   - open this folder in VS Code
-  - press `F5` (Extension Development Host)
-  - open Chat and message `@yourAgent`
+  - press `F5` to launch **Extension Development Host**
+  - in the new VS Code window, open Chat and message `@yourAgent`
+- **See errors/logs while developing**:
+  - **Debug Console** (in the original VS Code window) shows `console.log` and thrown errors from the extension host
+  - **Output** panel:
+    - select **“Log (Extension Host)”** for VS Code extension host logs
+    - select **“Extension Host”** for additional runtime logs (depends on VS Code version)
+  - **Command Palette** → **Developer: Toggle Developer Tools** (in the Extension Development Host window) to inspect console errors
 - **Package VSIX**: `npm run package`
 
 ### Usage
@@ -59,3 +65,14 @@ C) Clarify risks
 ### Publishing note (Cursor)
 
 Cursor typically installs VS Code extensions from **Open VSX**. This repo ships a VSIX via `npm run package`; publishing to Open VSX can be added as a separate release step.
+
+### Install into VS Code (non-dev)
+
+If you want to install the packaged extension into your regular VS Code (not the dev host):
+
+- **From VSIX (UI)**:
+  - run `npm run package`
+  - in VS Code: Extensions view → “…” menu → **Install from VSIX...**
+  - pick `quick-replies-chat-participant-0.1.0.vsix`
+- **From VSIX (CLI)**:
+  - `code --install-extension quick-replies-chat-participant-0.1.0.vsix`
