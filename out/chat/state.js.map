@@ -1,0 +1,1 @@
+{"version":3,"file":"state.js","sourceRoot":"","sources":["../../src/chat/state.ts"],"names":[],"mappings":";;AASA,8CAEC;AAED,8CAEC;AARD,IAAI,IAAkC,CAAC;AAEvC,SAAgB,iBAAiB,CAAC,IAAoB;IACpD,IAAI,GAAG,EAAE,IAAI,EAAE,QAAQ,EAAE,IAAI,CAAC,GAAG,EAAE,EAAE,CAAC;AACxC,CAAC;AAED,SAAgB,iBAAiB;IAC/B,OAAO,IAAI,CAAC;AACd,CAAC"}
